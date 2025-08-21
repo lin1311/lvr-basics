@@ -1,12 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\StudentController;
 use App\Http\Controllers\GroupController;
-
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\StudentController;
+use Illuminate\Support\Facades\Route;
 
 Route::resource('groups', GroupController::class);
-Route::resource('groups.students', StudentController::class)->shallow();
+Route::resource('groups.students', StudentController::class)->except(['index', 'edit', 'update', 'destroy']);
